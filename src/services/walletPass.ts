@@ -14,7 +14,7 @@ function buildSharedGoldPassPayload(input: any) {
 function buildWalletCardContent(input: any) {
   return {
     holderName: input.name || "Investor",
-    organizationName: input.organisation || "Hushh",
+    organizationName: input.organisation || (input as any).organization || "Hushh",
 
     investmentClass:
       input.investmentAmount && input.investmentAmount >= 1000000
