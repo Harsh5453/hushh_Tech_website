@@ -1,7 +1,31 @@
-import {
-  buildGoldPassPayload as buildSharedGoldPassPayload,
-  buildWalletCardContent,
-} from "../../api/shared/walletPassModel.js";
+function buildSharedGoldPassPayload(input: any) {
+  return {
+    type: "storeCard",
+    passType: "storeCard",
+    description: "Hushh Gold Investor Pass",
+    barcode: {
+      message: input.slug
+        ? `https://hushhtech.com/investor/${input.slug}`
+        : "https://hushhtech.com"
+    }
+  };
+}
+
+function buildWalletCardContent(input: any) {
+  return {
+    holderName: input.name || "Investor",
+    organizationName: input.organisation || "Hushh",
+    investmentClass: "Class B",
+    membershipId: input.slug || "member",
+    email: input.email || "",
+    passUrl: input.slug
+      ? `https://hushhtech.com/investor/${input.slug}`
+      : "https://hushhtech.com",
+    profileUrl: input.slug
+      ? `https://hushhtech.com/investor/${input.slug}`
+      : null
+  };
+}
 
 const HUSHH_WALLET_ENDPOINT = "/api/wallet-pass";
 const HUSHH_GOOGLE_WALLET_ENDPOINT = "/api/google-wallet-pass";
