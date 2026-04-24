@@ -15,12 +15,19 @@ function buildWalletCardContent(input: any) {
   return {
     holderName: input.name || "Investor",
     organizationName: input.organisation || "Hushh",
-    investmentClass: "Class B",
+
+    investmentClass:
+      input.investmentAmount && input.investmentAmount >= 1000000
+        ? "Class A"
+        : "Class B",
+
     membershipId: input.slug || "member",
     email: input.email || "",
+
     passUrl: input.slug
       ? `https://hushhtech.com/investor/${input.slug}`
       : "https://hushhtech.com",
+
     profileUrl: input.slug
       ? `https://hushhtech.com/investor/${input.slug}`
       : null
